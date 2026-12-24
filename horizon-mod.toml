@@ -1,6 +1,6 @@
 id = "helditemtooltips"
 name = "Held Item Tooltips"
-version = "26.3.0-horizon.1"
+version = "26.3.0-26.3-horizon.1"
 authors = ["Fuzss (original)", "ItsTheLemon (Horizon port)"]
 license = "MPL-2.0"
 api = "0.2"
@@ -13,8 +13,8 @@ credits = "Original mod: Held Item Tooltips by Fuzss, https://modrinth.com/mod/h
 homepage = "https://github.com/ItsTheLemon/horizon-held-item-tooltips"
 
 [native]
-game = "26.4.1"
-horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+game = "26.3"
+horizon = "c666da0ce8ba97d5542e9d321d40f9df10455e29"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 # `SelectedItemHandler` and `HoverTextManager`: they build lines with the game's own tooltip functions.
