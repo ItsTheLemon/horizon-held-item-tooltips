@@ -1,0 +1,13 @@
+[package]
+name = "mod-helditemtooltips"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+puzzleslib = { package = "helditemtooltips_puzzleslib", path = "src/puzzleslib" }
+cloth = { package = "helditemtooltips_cloth", path = "src/cloth" }
+configscreen = { package = "helditemtooltips_configscreen", path = "src/configscreen" }
+
+[package.metadata.horizon]
+sdk = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"

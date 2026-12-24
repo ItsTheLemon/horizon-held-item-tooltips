@@ -1,0 +1,66 @@
+id = "helditemtooltips"
+name = "Held Item Tooltips"
+version = "26.3.0-horizon.1"
+authors = ["Fuzss (original)", "ItsTheLemon (Horizon port)"]
+license = "MPL-2.0"
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+namespaces = ["helditemtooltips_config"]
+ported_from = { id = "helditemtooltips", version = "v26.3.0-mc26.3.x", license = "MPL-2.0", url = "https://github.com/Fuzss/held-item-tooltips" }
+description = "Shows enchantments, potion effects and other tooltip lines above the hotbar when you switch items. Unofficial Horizon port of Held Item Tooltips by Fuzss, https://github.com/Fuzss/held-item-tooltips."
+credits = "Original mod: Held Item Tooltips by Fuzss, https://modrinth.com/mod/held-item-tooltips"
+homepage = "https://github.com/ItsTheLemon/horizon-held-item-tooltips"
+
+[native]
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# `SelectedItemHandler` and `HoverTextManager`: they build lines with the game's own tooltip functions.
+[[native.module]]
+id = "handler"
+file = "crates/horizon-client/src/game/blocks/stations.rs"
+name = "fnr_hit"
+source = "src/game.rs"
+
+# `ClientTickEvents.END`: `SelectedItemHandler.onEndClientTick`.
+[[native.mixin]]
+id = "tick"
+target = "horizon_client::game::titles::Game<'_>::tick_hud"
+kind = "RETURN"
+helper = "src/mixins/tick.rs"
+bindings = [{ name = "value", ty = "()", value = "$value" }, { name = "game", ty = "&Game<'_>", value = "&*self" }]
+
+# `replaceGuiLayer(HELD_ITEM_TOOLTIP, ..)`: vanilla's held item name is this method.
+[[native.mixin]]
+id = "render"
+target = "horizon_client::game::titles::Game<'_>::draw_selected_name"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/render.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+    { name = "batch", ty = "&mut HudBatch", value = "batch" },
+    { name = "can_hurt", ty = "bool", value = "can_hurt" },
+]
+
+# Mod Menu's config screen factory: the mod's page in Options > Mods is its own screen.
+[[native.mixin]]
+id = "open_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings_refresh"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/open_config_screen.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "i", ty = "usize", value = "i" },
+]
+
+[[native.mixin]]
+id = "close_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::close_mod_screen"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/close_config_screen.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
