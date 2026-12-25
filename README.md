@@ -14,6 +14,7 @@ A port of the Fabric mod [Held Item Tooltips](https://modrinth.com/mod/held-item
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
+| **26.4.1** | Horizon Nightly 2026-12-25 (`0342a42`) | [26.3.0-horizon.2](https://github.com/ItsTheLemon/horizon-held-item-tooltips/releases/tag/v26.3.0-horizon.2) | [helditemtooltips-26.3.0-horizon.2.hmod](https://github.com/ItsTheLemon/horizon-held-item-tooltips/releases/download/v26.3.0-horizon.2/helditemtooltips-26.3.0-horizon.2.hmod) |
 | **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [26.3.0-horizon.1](https://github.com/ItsTheLemon/horizon-held-item-tooltips/releases/tag/v26.3.0-horizon.1) | [helditemtooltips-26.3.0-horizon.1.hmod](https://github.com/ItsTheLemon/horizon-held-item-tooltips/releases/download/v26.3.0-horizon.1/helditemtooltips-26.3.0-horizon.1.hmod) |
 | **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [26.3.0-26.3-horizon.1](https://github.com/ItsTheLemon/horizon-held-item-tooltips/releases/tag/v26.3.0-26.3-horizon.1) | [helditemtooltips-26.3.0-26.3-horizon.1.hmod](https://github.com/ItsTheLemon/horizon-held-item-tooltips/releases/download/v26.3.0-26.3-horizon.1/helditemtooltips-26.3.0-26.3-horizon.1.hmod) |
 
