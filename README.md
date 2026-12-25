@@ -8,7 +8,7 @@ A port of the Fabric mod [Held Item Tooltips](https://modrinth.com/mod/held-item
 
 **This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
 
-![An enchanted netherite sword](screenshots/slot1.jpg)
+![Switching items shows what they are and their enchantments](screenshots/tooltips.gif)
 
 ## Download
 
@@ -52,14 +52,8 @@ This mod adds the rest of the tooltip under the name. Scroll to a sword and you 
 
 Taken in game with this port, on Minecraft 26.4.1.
 
-![A potion of swiftness](screenshots/slot3.jpg)
-*A potion of swiftness*
-
-![A pickaxe](screenshots/slot4.jpg)
-*A pickaxe*
-
-![An enchanted book](screenshots/slot5.jpg)
-*An enchanted book*
+![An enchanted netherite sword](screenshots/tooltip.jpg)
+*An enchanted netherite sword*
 
 ![The settings screen](screenshots/config.jpg)
 *The settings screen*
